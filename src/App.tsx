@@ -1607,8 +1607,11 @@ export default function App() {
                   <div 
                     className="preview-map-canvas"
                     style={{
-                      backgroundColor: weather === 'night' ? '#090d16' : '#0f172a',
-                      filter: weather === 'fog' ? 'contrast(0.8) brightness(1.1)' : 'none',
+                      backgroundColor: '#0b0f19',
+                      filter: 
+                        weather === 'night' ? 'brightness(0.4) saturate(0.8)' : 
+                        weather === 'fog' ? 'contrast(0.75) brightness(1.2) saturate(0.7)' : 
+                        'none',
                       transition: 'all 0.5s ease'
                     }}
                   >
@@ -1633,6 +1636,46 @@ export default function App() {
                     )}
 
                     <div className="tactical-map-grid"></div>
+
+                    {/* SVG Tactical Contour & Radar overlays */}
+                    <svg 
+                      style={{ 
+                        position: 'absolute', 
+                        inset: 0, 
+                        width: '100%', 
+                        height: '100%', 
+                        pointerEvents: 'none',
+                        zIndex: 0 
+                      }} 
+                      viewBox="0 0 800 280"
+                      preserveAspectRatio="none"
+                    >
+                      {/* Mountain contours (North/East area) */}
+                      <path d="M 500,0 C 550,40 600,20 650,50 C 700,80 750,50 800,90" fill="none" stroke="rgba(59, 130, 246, 0.15)" strokeWidth="1" strokeDasharray="3 3" />
+                      <path d="M 530,0 C 580,50 630,30 680,65 C 730,100 780,70 800,110" fill="none" stroke="rgba(59, 130, 246, 0.1)" strokeWidth="1" />
+                      <path d="M 560,0 C 610,60 660,40 710,80 C 760,120 790,90 800,130" fill="none" stroke="rgba(59, 130, 246, 0.07)" strokeWidth="1" />
+                      
+                      {/* Mountain contours (West/South area) */}
+                      <path d="M 0,180 C 80,190 120,230 180,210 C 240,190 280,260 350,280" fill="none" stroke="rgba(59, 130, 246, 0.15)" strokeWidth="1" strokeDasharray="3 3" />
+                      <path d="M 0,200 C 70,210 100,250 160,230 C 220,210 250,280 300,280" fill="none" stroke="rgba(59, 130, 246, 0.1)" strokeWidth="1" />
+                      <path d="M 0,220 C 60,230 80,270 140,250 C 200,230 220,280 250,280" fill="none" stroke="rgba(59, 130, 246, 0.07)" strokeWidth="1" />
+
+                      {/* Tactical Grid Polar Coordinate Circles (Radar HUD effect) */}
+                      <circle cx="400" cy="140" r="80" fill="none" stroke="rgba(59, 130, 246, 0.18)" strokeWidth="1" strokeDasharray="4 4" />
+                      <circle cx="400" cy="140" r="160" fill="none" stroke="rgba(59, 130, 246, 0.1)" strokeWidth="1" />
+                      <circle cx="400" cy="140" r="240" fill="none" stroke="rgba(59, 130, 246, 0.05)" strokeWidth="0.5" />
+                      
+                      {/* Tactical Axes */}
+                      <line x1="400" y1="0" x2="400" y2="280" stroke="rgba(59, 130, 246, 0.08)" strokeWidth="1" strokeDasharray="2 2" />
+                      <line x1="0" y1="140" x2="800" y2="140" stroke="rgba(59, 130, 246, 0.08)" strokeWidth="1" strokeDasharray="2 2" />
+                      
+                      {/* North Arrow Marker */}
+                      <g transform="translate(30, 40)" opacity="0.4">
+                        <line x1="0" y1="15" x2="0" y2="-15" stroke="#3b82f6" strokeWidth="1.5" />
+                        <polygon points="0,-18 -5,-10 5,-10" fill="#3b82f6" />
+                        <text x="-4" y="27" fill="#3b82f6" fontSize="10" fontWeight="bold" fontFamily="monospace">N</text>
+                      </g>
+                    </svg>
 
                     {/* Swelling river visual during Heavy Rain */}
                     <div style={{
@@ -1929,14 +1972,52 @@ export default function App() {
                     className="map-canvas-main" 
                     onClick={handleMapClick}
                     style={{ 
-                      backgroundImage: 'radial-gradient(#1e293b 1px, #0f172a 1px)', 
-                      backgroundSize: '16px 16px',
                       cursor: activeSymbolType ? 'crosshair' : 'default',
                       position: 'relative'
                     }}
                   >
                     {/* Grid lines */}
                     <div className="tactical-map-grid"></div>
+
+                    {/* SVG Tactical Contour & Radar overlays */}
+                    <svg 
+                      style={{ 
+                        position: 'absolute', 
+                        inset: 0, 
+                        width: '100%', 
+                        height: '100%', 
+                        pointerEvents: 'none',
+                        zIndex: 0 
+                      }} 
+                      viewBox="0 0 800 500"
+                      preserveAspectRatio="none"
+                    >
+                      {/* Mountain contours (North/East area) */}
+                      <path d="M 500,0 C 550,60 600,30 650,80 C 700,130 750,80 800,140" fill="none" stroke="rgba(59, 130, 246, 0.15)" strokeWidth="1" strokeDasharray="3 3" />
+                      <path d="M 530,0 C 580,75 630,45 680,100 C 730,160 780,110 800,170" fill="none" stroke="rgba(59, 130, 246, 0.1)" strokeWidth="1" />
+                      <path d="M 560,0 C 610,90 660,60 710,120 C 760,190 790,140 800,200" fill="none" stroke="rgba(59, 130, 246, 0.07)" strokeWidth="1" />
+                      
+                      {/* Mountain contours (West/South area) */}
+                      <path d="M 0,300 C 80,310 120,380 180,350 C 240,320 280,450 350,500" fill="none" stroke="rgba(59, 130, 246, 0.15)" strokeWidth="1" strokeDasharray="3 3" />
+                      <path d="M 0,330 C 70,340 100,410 160,380 C 220,350 250,470 300,500" fill="none" stroke="rgba(59, 130, 246, 0.1)" strokeWidth="1" />
+                      <path d="M 0,360 C 60,370 80,440 140,410 C 200,380 220,490 250,500" fill="none" stroke="rgba(59, 130, 246, 0.07)" strokeWidth="1" />
+
+                      {/* Tactical Grid Polar Coordinate Circles (Radar HUD effect) */}
+                      <circle cx="400" cy="250" r="120" fill="none" stroke="rgba(59, 130, 246, 0.18)" strokeWidth="1" strokeDasharray="4 4" />
+                      <circle cx="400" cy="250" r="240" fill="none" stroke="rgba(59, 130, 246, 0.1)" strokeWidth="1" />
+                      <circle cx="400" cy="250" r="360" fill="none" stroke="rgba(59, 130, 246, 0.05)" strokeWidth="0.5" />
+                      
+                      {/* Tactical Axes */}
+                      <line x1="400" y1="0" x2="400" y2="500" stroke="rgba(59, 130, 246, 0.08)" strokeWidth="1" strokeDasharray="2 2" />
+                      <line x1="0" y1="250" x2="800" y2="250" stroke="rgba(59, 130, 246, 0.08)" strokeWidth="1" strokeDasharray="2 2" />
+                      
+                      {/* North Arrow Marker */}
+                      <g transform="translate(30, 40)" opacity="0.4">
+                        <line x1="0" y1="15" x2="0" y2="-15" stroke="#3b82f6" strokeWidth="1.5" />
+                        <polygon points="0,-18 -5,-10 5,-10" fill="#3b82f6" />
+                        <text x="-4" y="27" fill="#3b82f6" fontSize="10" fontWeight="bold" fontFamily="monospace">N</text>
+                      </g>
+                    </svg>
 
                     {/* Topography layout simulated */}
                     <div style={{ position: 'absolute', top: '110px', left: '130px', width: '250px', height: '24px', backgroundColor: 'rgba(59, 130, 246, 0.15)', borderTop: '2px dashed #3b82f6', borderBottom: '2px dashed #3b82f6', transform: 'rotate(-10deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa', fontSize: '10px', fontWeight: 'bold' }}>
